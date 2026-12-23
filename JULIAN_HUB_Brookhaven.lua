@@ -7444,7 +7444,7 @@ local args = {
 game:GetService("ReplicatedStorage").RE:FindFirstChild("1Updat1eAvata1r"):FireServer(unpack(args))
  
   end
-
+})
 
 --====================================================--
 --          JULIAN HUB | BLACK ICE ADD-ONS
