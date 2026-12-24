@@ -93,7 +93,7 @@ do
 end
 
 local FIREBASE_URL = "https://chatgeorge-48b1f-default-rtdb.firebaseio.com/"
-local SCRIPT_VERSION = "2"
+local SCRIPT_VERSION = "3"
 local USE_SERVER_SCOPED_CHAT = true
 local SERVER_JOB_ID = game.JobId ~= "" and game.JobId or "Studio_Debug"
 local PLACE_ID = game.PlaceId
@@ -586,14 +586,28 @@ chatScreenGui.Parent = guiParent
 
 local mainChatFrame = Instance.new("Frame")
 mainChatFrame.Name = "MainChat"
-mainChatFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-mainChatFrame.BackgroundTransparency = 0.16
+mainChatFrame.BackgroundColor3 = Color3.fromRGB(9, 16, 28)
+mainChatFrame.BackgroundTransparency = 0.04
 mainChatFrame.BorderSizePixel = 0
-mainChatFrame.Position = UDim2.new(0, 10, 0, 60)
-mainChatFrame.Size = UDim2.new(0, 340, 0, 202)
+mainChatFrame.Position = UDim2.new(0.5, -195, 0.5, -155)
+mainChatFrame.Size = UDim2.new(0, 390, 0, 310)
 mainChatFrame.ClipsDescendants = false
 mainChatFrame.Parent = chatScreenGui
-Instance.new("UICorner", mainChatFrame).CornerRadius = UDim.new(0, 9)
+Instance.new("UICorner", mainChatFrame).CornerRadius = UDim.new(0, 22)
+local mainOutline = Instance.new("UIStroke")
+mainOutline.Name = "NeonAquaOutline"
+mainOutline.Color = Color3.fromRGB(34, 211, 238)
+mainOutline.Thickness = 1.7
+mainOutline.Transparency = 0.18
+mainOutline.Parent = mainChatFrame
+local mainGradient = Instance.new("UIGradient")
+mainGradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(13, 31, 48)),
+    ColorSequenceKeypoint.new(0.55, Color3.fromRGB(7, 14, 26)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(12, 39, 48)),
+})
+mainGradient.Rotation = 35
+mainGradient.Parent = mainChatFrame
 
 do
     local uiScale = Instance.new("UIScale")
@@ -655,24 +669,25 @@ end
 local dragHandle = Instance.new("TextButton")
 dragHandle.Name = "DragHandle"
 dragHandle.AutoButtonColor = false
-dragHandle.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-dragHandle.BackgroundTransparency = 0.88
+dragHandle.BackgroundColor3 = Color3.fromRGB(16, 34, 52)
+dragHandle.BackgroundTransparency = 0.04
 dragHandle.BorderSizePixel = 0
 dragHandle.Position = UDim2.new(0, 0, 0, 0)
-dragHandle.Size = UDim2.new(1, 0, 0, 20)
+dragHandle.Size = UDim2.new(1, 0, 0, 27)
 dragHandle.Font = Enum.Font.GothamBold
-dragHandle.Text = " George chat "
-dragHandle.TextColor3 = Color3.fromRGB(235, 235, 235)
-dragHandle.TextSize = 11
+dragHandle.Text = "GEORGE  /  CHAT SPACE"
+dragHandle.TextXAlignment = Enum.TextXAlignment.Center
+dragHandle.TextColor3 = Color3.fromRGB(103, 232, 249)
+dragHandle.TextSize = 13
 dragHandle.Parent = mainChatFrame
-Instance.new("UICorner", dragHandle).CornerRadius = UDim.new(0, 9)
+Instance.new("UICorner", dragHandle).CornerRadius = UDim.new(0, 22)
 
 local publicMessagesScroll = Instance.new("ScrollingFrame")
 publicMessagesScroll.Name = "Messages"
 publicMessagesScroll.BackgroundTransparency = 1
 publicMessagesScroll.BorderSizePixel = 0
-publicMessagesScroll.Position = UDim2.new(0, 8, 0, 24)
-publicMessagesScroll.Size = UDim2.new(1, -16, 1, -80)
+publicMessagesScroll.Position = UDim2.new(0, 8, 0, 31)
+publicMessagesScroll.Size = UDim2.new(1, -16, 1, -87)
 publicMessagesScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 publicMessagesScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 publicMessagesScroll.ScrollBarThickness = 2
@@ -688,7 +703,7 @@ end
 local privateHeaderLabel = Instance.new("TextLabel")
 privateHeaderLabel.Name = "PrivateHeader"
 privateHeaderLabel.BackgroundTransparency = 1
-privateHeaderLabel.Position = UDim2.new(0, 8, 0, 23)
+privateHeaderLabel.Position = UDim2.new(0, 8, 0, 30)
 privateHeaderLabel.Size = UDim2.new(1, -58, 0, 20)
 privateHeaderLabel.Font = Enum.Font.GothamBold
 privateHeaderLabel.Text = ""
@@ -701,7 +716,7 @@ privateHeaderLabel.Parent = mainChatFrame
 
 local exitPrivateButton = Instance.new("TextButton")
 exitPrivateButton.Name = "ExitPrivateChat"
-exitPrivateButton.Position = UDim2.new(1, -48, 0, 23)
+exitPrivateButton.Position = UDim2.new(1, -48, 0, 30)
 exitPrivateButton.Size = UDim2.new(0, 40, 0, 19)
 exitPrivateButton.BackgroundColor3 = Color3.fromRGB(55, 45, 65)
 exitPrivateButton.BorderSizePixel = 0
@@ -717,8 +732,8 @@ local privateMessagesScroll = Instance.new("ScrollingFrame")
 privateMessagesScroll.Name = "PrivateMessages"
 privateMessagesScroll.BackgroundTransparency = 1
 privateMessagesScroll.BorderSizePixel = 0
-privateMessagesScroll.Position = UDim2.new(0, 8, 0, 46)
-privateMessagesScroll.Size = UDim2.new(1, -16, 1, -102)
+privateMessagesScroll.Position = UDim2.new(0, 8, 0, 53)
+privateMessagesScroll.Size = UDim2.new(1, -16, 1, -109)
 privateMessagesScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 privateMessagesScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 privateMessagesScroll.ScrollBarThickness = 2
@@ -733,17 +748,17 @@ privateMessagesLayout.Parent = privateMessagesScroll
 
 local messageInputBox = Instance.new("TextBox")
 messageInputBox.Name = "MessageInput"
-messageInputBox.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
-messageInputBox.BackgroundTransparency = 0.25
+messageInputBox.BackgroundColor3 = Color3.fromRGB(14, 31, 47)
+messageInputBox.BackgroundTransparency = 0.02
 messageInputBox.BorderSizePixel = 0
-messageInputBox.Position = UDim2.new(0, 8, 1, -36)
-messageInputBox.Size = UDim2.new(1, -104, 0, 28)
+messageInputBox.Position = UDim2.new(0, 12, 1, -43)
+messageInputBox.Size = UDim2.new(1, -112, 0, 34)
 messageInputBox.Font = Enum.Font.Gotham
 messageInputBox.PlaceholderText = "اكتب رسالتك واضغط Enter..."
 messageInputBox.Text = ""
 messageInputBox.TextColor3 = Color3.fromRGB(255, 255, 255)
 messageInputBox.PlaceholderColor3 = Color3.fromRGB(165, 165, 165)
-messageInputBox.TextSize = 13
+messageInputBox.TextSize = 14
 messageInputBox.TextXAlignment = Enum.TextXAlignment.Left
 messageInputBox.ClearTextOnFocus = false
 messageInputBox.Parent = mainChatFrame
@@ -787,7 +802,12 @@ sendMessageButton.Text = "إرسال"
 sendMessageButton.TextSize = 11
 sendMessageButton.TextColor3 = Color3.fromRGB(0, 0, 0)
 sendMessageButton.Parent = mainChatFrame
-Instance.new("UICorner", sendMessageButton).CornerRadius = UDim.new(0, 7)
+Instance.new("UICorner", sendMessageButton).CornerRadius = UDim.new(0, 8)
+local sendButtonStroke = Instance.new("UIStroke")
+sendButtonStroke.Color = Color3.fromRGB(224, 184, 83)
+sendButtonStroke.Thickness = 1
+sendButtonStroke.Transparency = 0.2
+sendButtonStroke.Parent = sendMessageButton
 
 local function createTopBarButton(btnName, iconText, offsetX, bgColor)
     local btn = Instance.new("TextButton")
@@ -839,7 +859,16 @@ local function createModalPanel(panelName, titleText, panelSize)
     panel.BorderSizePixel = 0
     panel.Visible = false
     panel.Parent = chatScreenGui
-    Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 10)
+    Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 13)
+    local panelStroke = Instance.new("UIStroke")
+    panelStroke.Color = Color3.fromRGB(34, 211, 238)
+    panelStroke.Thickness = 1.1
+    panelStroke.Transparency = 0.2
+    panelStroke.Parent = panel
+    local panelGradient = Instance.new("UIGradient")
+    panelGradient.Color = ColorSequence.new(Color3.fromRGB(15, 39, 57), Color3.fromRGB(7, 15, 27))
+    panelGradient.Rotation = 90
+    panelGradient.Parent = panel
     local titleLbl = Instance.new("TextLabel")
     titleLbl.BackgroundTransparency = 1
     titleLbl.Position = UDim2.new(0, 10, 0, 5)
@@ -911,6 +940,56 @@ onlineSearchBox.FocusLost:Connect(function()
 end)
 -- إضافات القائمة الرئيسية: الملف الشخصي، الإعدادات، البحث، والمفضّلون.
 local toolsMenuButton = createTopBarButton("ToolsMenuToggle", "☰", -204, Color3.fromRGB(35, 35, 35))
+
+-- نقل أزرار التحكم إلى شريط علوي داخل واجهة المحادثة، بتصميم دائري ذهبي.
+local function placeHeaderControl(button, offsetX, accentColor)
+    button.Parent = mainChatFrame
+    button.AnchorPoint = Vector2.new(1, 0)
+    button.Position = UDim2.new(1, offsetX, 0, 2)
+    button.Size = UDim2.fromOffset(25, 23)
+    button.BackgroundColor3 = Color3.fromRGB(15, 39, 57)
+    button.BackgroundTransparency = 0.04
+    button.BorderSizePixel = 0
+    button.TextSize = 13
+    button.ZIndex = 20
+    local corner = button:FindFirstChildOfClass("UICorner")
+    if corner then corner.CornerRadius = UDim.new(0, 9) end
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = accentColor or Color3.fromRGB(34, 211, 238)
+    stroke.Thickness = 1.15
+    stroke.Transparency = 0.12
+    stroke.Parent = button
+    local baseColor = button.BackgroundColor3
+    button.MouseEnter:Connect(function()
+        TweenService:Create(button, TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            BackgroundColor3 = Color3.fromRGB(20, 90, 105), Size = UDim2.fromOffset(29, 27)
+        }):Play()
+        stroke.Transparency = 0
+    end)
+    button.MouseLeave:Connect(function()
+        TweenService:Create(button, TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            BackgroundColor3 = baseColor, Size = UDim2.fromOffset(27, 25)
+        }):Play()
+        stroke.Transparency = 0.12
+    end)
+end
+
+placeHeaderControl(toolsMenuButton, -5, Color3.fromRGB(34, 211, 238))
+placeHeaderControl(adminToggleButton, -39, Color3.fromRGB(129, 140, 248))
+placeHeaderControl(onlineToggleButton, -73, Color3.fromRGB(52, 211, 153))
+placeHeaderControl(chatToggleButton, -107, Color3.fromRGB(34, 211, 238))
+unreadBadgeLabel.Parent = chatToggleButton
+unreadBadgeLabel.AnchorPoint = Vector2.new(1, 0)
+unreadBadgeLabel.Position = UDim2.new(1, 3, 0, -5)
+unreadBadgeLabel.Size = UDim2.fromOffset(16, 12)
+unreadBadgeLabel.ZIndex = 25
+-- زر خارجي صغير لإعادة فتح الواجهة بعد إخفائها.
+local chatRestoreButton = createTopBarButton("ChatRestore", "💬", -12, Color3.fromRGB(18, 18, 18))
+chatRestoreButton.Visible = false
+chatRestoreButton.Size = UDim2.fromOffset(30, 28)
+chatRestoreButton.AnchorPoint = Vector2.new(0.5, 1)
+chatRestoreButton.Position = UDim2.new(0.5, 0, 1, -22)
+Instance.new("UIStroke", chatRestoreButton).Color = Color3.fromRGB(34, 211, 238)
 local toolsMenuPanel = createModalPanel("ToolsMenuPanel", "القائمة الرئيسية", UDim2.new(0, 270, 0, 370))
 local toolsMenuScroll = Instance.new("ScrollingFrame")
 toolsMenuScroll.Name = "ToolsMenuItems"
@@ -928,14 +1007,31 @@ toolsMenuLayout.Parent = toolsMenuScroll
 local function createToolsMenuItem(label, icon, callback)
     local b = Instance.new("TextButton")
     b.Size = UDim2.new(1, -4, 0, 34)
-    b.BackgroundColor3 = Color3.fromRGB(32, 32, 32)
+    b.BackgroundColor3 = Color3.fromRGB(15, 39, 57)
     b.BorderSizePixel = 0
     b.Font = Enum.Font.GothamBold
     b.Text = icon .. "  " .. label
     b.TextColor3 = Color3.fromRGB(245, 245, 245)
     b.TextSize = 12
     b.Parent = toolsMenuScroll
-    Instance.new("UICorner", b).CornerRadius = UDim.new(0, 7)
+    Instance.new("UICorner", b).CornerRadius = UDim.new(0, 9)
+    local itemStroke = Instance.new("UIStroke")
+    itemStroke.Color = Color3.fromRGB(34, 211, 238)
+    itemStroke.Thickness = 0.8
+    itemStroke.Transparency = 0.58
+    itemStroke.Parent = b
+    local itemGradient = Instance.new("UIGradient")
+    itemGradient.Color = ColorSequence.new(Color3.fromRGB(18, 57, 76), Color3.fromRGB(9, 22, 36))
+    itemGradient.Rotation = 0
+    itemGradient.Parent = b
+    b.MouseEnter:Connect(function()
+        TweenService:Create(b, TweenInfo.new(0.13), {BackgroundColor3 = Color3.fromRGB(20, 88, 105)}):Play()
+        itemStroke.Transparency = 0.12
+    end)
+    b.MouseLeave:Connect(function()
+        TweenService:Create(b, TweenInfo.new(0.13), {BackgroundColor3 = Color3.fromRGB(15, 39, 57)}):Play()
+        itemStroke.Transparency = 0.58
+    end)
     b.MouseButton1Click:Connect(function()
         toolsMenuPanel.Visible = false
         callback()
@@ -4505,9 +4601,15 @@ stickerToggleButton.MouseButton1Click:Connect(
         setStickerPanelOpen(not stickerPanel.Visible)
     end
 )
+chatRestoreButton.MouseButton1Click:Connect(function()
+    mainChatFrame.Visible = true
+    chatRestoreButton.Visible = false
+    clearUnreadBadge()
+end)
 chatToggleButton.MouseButton1Click:Connect(
     function()
         mainChatFrame.Visible = not mainChatFrame.Visible
+        chatRestoreButton.Visible = not mainChatFrame.Visible
         if not mainChatFrame.Visible and stickerPanel.Visible then
             setStickerPanelOpen(false)
         end
