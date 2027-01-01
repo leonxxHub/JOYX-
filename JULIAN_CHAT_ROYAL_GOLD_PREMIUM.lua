@@ -2645,37 +2645,60 @@ for tamra=0,2 do qi6a(_7amil,n[1],n[2],n[3],0.04,tamra*60+12,thalj,nil,0.5) end
 end
 else
 local catalog={
-dragon={Color3.fromRGB(235,90,45),"🐉"},purple={Color3.fromRGB(185,95,255),"✦"},
-neon={Color3.fromRGB(70,235,255),"⚡"},fire={Color3.fromRGB(255,105,35),"🔥"},
-angel={Color3.fromRGB(235,235,255),"✧"},rose={Color3.fromRGB(245,105,155),"🌹"},
-diamond={Color3.fromRGB(110,225,255),"💎"},royal={Color3.fromRGB(255,205,75),"♛"},
-toxic={Color3.fromRGB(130,235,80),"☠"},cyber={Color3.fromRGB(65,220,210),"⌘"},
-lion={Color3.fromRGB(225,170,65),"♌"},galaxy={Color3.fromRGB(160,115,255),"✦"},
-sakura={Color3.fromRGB(255,160,205),"✿"},racer={Color3.fromRGB(235,65,65),"🏁"},
-money={Color3.fromRGB(100,220,135),"$"},cat={Color3.fromRGB(255,175,205),"🐱"},
-panda={Color3.fromRGB(235,235,235),"🐼"},space={Color3.fromRGB(120,170,255),"✧"},
-shadow={Color3.fromRGB(120,115,145),"☾"},ruby={Color3.fromRGB(235,55,85),"◆"},
-emerald={Color3.fromRGB(65,205,135),"✦"},sun={Color3.fromRGB(255,205,75),"☀"},
-moon={Color3.fromRGB(160,175,235),"☾"},ocean={Color3.fromRGB(55,165,235),"❖"},
-music={Color3.fromRGB(195,105,255),"♫"},crown={Color3.fromRGB(255,210,80),"♛"},
-chain={Color3.fromRGB(175,180,195),"⛓"},storm={Color3.fromRGB(100,145,255),"ϟ"},
-floral={Color3.fromRGB(255,145,185),"✿"}, samurai={Color3.fromRGB(220,75,75),"⚔"},
-pixel={Color3.fromRGB(80,235,180),"▣"}, comet={Color3.fromRGB(255,165,80),"☄"}
+dragon={Color3.fromRGB(235,90,45)},purple={Color3.fromRGB(185,95,255)},
+neon={Color3.fromRGB(70,235,255)},fire={Color3.fromRGB(255,105,35)},
+angel={Color3.fromRGB(235,235,255)},rose={Color3.fromRGB(245,105,155)},
+diamond={Color3.fromRGB(110,225,255)},royal={Color3.fromRGB(255,205,75)},
+toxic={Color3.fromRGB(130,235,80)},cyber={Color3.fromRGB(65,220,210)},
+lion={Color3.fromRGB(225,170,65)},galaxy={Color3.fromRGB(160,115,255)},
+sakura={Color3.fromRGB(255,160,205)},racer={Color3.fromRGB(235,65,65)},
+money={Color3.fromRGB(100,220,135)},cat={Color3.fromRGB(255,175,205)},
+panda={Color3.fromRGB(235,235,235)},space={Color3.fromRGB(120,170,255)},
+shadow={Color3.fromRGB(120,115,145)},ruby={Color3.fromRGB(235,55,85)},
+emerald={Color3.fromRGB(65,205,135)},sun={Color3.fromRGB(255,205,75)},
+moon={Color3.fromRGB(160,175,235)},ocean={Color3.fromRGB(55,165,235)},
+music={Color3.fromRGB(195,105,255)},crown={Color3.fromRGB(255,210,80)},
+chain={Color3.fromRGB(175,180,195)},storm={Color3.fromRGB(100,145,255)},
+floral={Color3.fromRGB(255,145,185)}, samurai={Color3.fromRGB(220,75,75)},
+pixel={Color3.fromRGB(80,235,180)}, comet={Color3.fromRGB(255,165,80)}
 }
 local item=catalog[naw3]
 if item then
-local color,mark=item[1],item[2]
+local color=item[1]
 local ring=qi6a(_7amil,0.5,0.5,1.08,1.08,0,color,nil,0.5)
 ring.BackgroundTransparency=1
-sawwi("UIStroke",{Color=color,Thickness=2.2},ring)
+local ringStroke=sawwi("UIStroke",{Color=color,Thickness=2.2,Transparency=0.05},ring)
 local inner=qi6a(_7amil,0.5,0.5,0.94,0.94,0,Color3.fromRGB(15,15,20),color,0.5)
 inner.BackgroundTransparency=1
+local innerStroke=inner:FindFirstChildOfClass("UIStroke")
+if innerStroke then innerStroke.Thickness=1.1 innerStroke.Transparency=0.3 end
+-- Moving light sweep: geometric decoration only, no emoji or text glyphs.
+local sweep=sawwi("Frame",{Name="FrameLightSweep",BackgroundColor3=color,BackgroundTransparency=0.72,BorderSizePixel=0,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(-0.25,0.5),Size=UDim2.fromScale(0.16,1.55),Rotation=28,ZIndex=(_7amil.ZIndex or 1)+3},_7amil)
+sawwi("UICorner",{CornerRadius=UDim.new(1,0)},sweep)
+sawwi("UIGradient",{Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.5,0.12),NumberSequenceKeypoint.new(1,1)})},sweep)
+local sweepTween=_5idmat_7araka:Create(sweep,TweenInfo.new(2.8,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,false,0.15),{Position=UDim2.fromScale(1.25,0.5)})
+sweepTween:Play()
+local pulseTween=_5idmat_7araka:Create(ringStroke,TweenInfo.new(1.25,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Thickness=3.1,Transparency=0.28})
+pulseTween:Play()
+local orbit=sawwi("Frame",{Name="FrameOrbit",BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromScale(1.16,1.16),ZIndex=(_7amil.ZIndex or 1)+1},_7amil)
+local orbitStroke=sawwi("UIStroke",{Color=color,Thickness=0.8,Transparency=0.48},orbit)
+zawaya(orbit)
+local orbitTween=_5idmat_7araka:Create(orbit,TweenInfo.new(7,Enum.EasingStyle.Linear,Enum.EasingDirection.InOut,-1),{Rotation=360})
+orbitTween:Play()
 for k=1,8 do
 local a=math.rad((k-1)*45)
-qi6a(_7amil,0.5+math.cos(a)*0.57,0.5+math.sin(a)*0.57,0.16,0.16,k*45,color,nil,0.5)
+local jewel=qi6a(_7amil,0.5+math.cos(a)*0.57,0.5+math.sin(a)*0.57,0.105,0.105,k*45,color,nil,0.22)
+local jewelStroke=sawwi("UIStroke",{Color=Color3.fromRGB(255,245,210),Thickness=0.7,Transparency=0.22},jewel)
+local jewelTween=_5idmat_7araka:Create(jewel,TweenInfo.new(1.1+(k%3)*0.25,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Size=UDim2.fromScale(0.14,0.14)})
+jewelTween:Play()
 end
-local badge=sawwi("TextLabel",{BackgroundTransparency=1,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),Size=UDim2.fromScale(0.6,0.6),Font=Enum.Font.GothamBold,Text=mark,TextScaled=true,TextColor3=color,ZIndex=(_7amil.ZIndex or 1)+2},_7amil)
 end
+end
+if naw3=="ghurab" or naw3=="gold" or naw3=="frost" then
+local frameSweep=sawwi("Frame",{Name="FrameLightSweep",BackgroundColor3=naw3=="frost" and Color3.fromRGB(210,240,255) or Color3.fromRGB(255,220,135),BackgroundTransparency=0.78,BorderSizePixel=0,AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(-0.25,0.5),Size=UDim2.fromScale(0.13,1.45),Rotation=26,ZIndex=(_7amil.ZIndex or 1)+4},_7amil)
+sawwi("UICorner",{CornerRadius=UDim.new(1,0)},frameSweep)
+sawwi("UIGradient",{Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.5,0.08),NumberSequenceKeypoint.new(1,1)})},frameSweep)
+_5idmat_7araka:Create(frameSweep,TweenInfo.new(2.6,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,false),{Position=UDim2.fromScale(1.25,0.5)}):Play()
 end
 return _7amil
 end
