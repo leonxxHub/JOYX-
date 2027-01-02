@@ -112,7 +112,7 @@ local function darajat_ism(ism)
 return darajat_nas[tostring(ism or ""):lower()] or "member"
 end
 local function ism_3ar9(ism_mustakhdim)
-if darajat_ism(ism_mustakhdim)=="owner" then return ism_mustakhdim:sub(1,3) end
+if darajat_ism(ism_mustakhdim)=="owner" then return ism_malik end
 return alqab[ism_mustakhdim] or ism_mustakhdim
 end
 function kubba.martabat(ism)
@@ -123,7 +123,7 @@ return 0
 end
 function kubba.ism_ma3_rutba(ism)
 local darajat=darajat_ism(ism)
-local wisam=kubba.huwa_vip(ism) and " [Vip]" or ""
+local wisam=kubba.huwa_vip(ism) and " [VIP]" or ""
 if darajat=="owner" then return ism_3ar9(ism)..wisam.." [المطور]" end
 if darajat=="admin" then return ism_3ar9(ism)..wisam.." (أدمن رتبة "..kubba.martabat(ism)..")" end
 return ism_3ar9(ism)..wisam
@@ -1063,7 +1063,6 @@ nuqtat_7ala=sawwi("Frame",{BackgroundColor3=alwan.a5thar,BorderSizePixel=0,Size=
 zawaya(nuqtat_7ala)
 sawwi("TextLabel",{BackgroundTransparency=1,Position=UDim2.fromOffset(28,0),Size=UDim2.new(0,110,1,0),Font=Enum.Font.GothamBold,TextSize=14,TextColor3=alwan.nass,Text="JULIAN CHAT",TextXAlignment=Enum.TextXAlignment.Left},ra2s_wajiha)
 sa3a=sawwi("TextLabel",{Name="Sa3a",BackgroundTransparency=1,AnchorPoint=Vector2.new(1,0.5),Position=UDim2.new(1,-10,0.5,0),Size=UDim2.fromOffset(92,22),Font=Enum.Font.GothamMedium,TextSize=11,TextColor3=alwan.bahit,Text="",TextXAlignment=Enum.TextXAlignment.Right},ra2s_wajiha)
-lafitat_3eed=sawwi("TextLabel",{BackgroundTransparency=1,Position=UDim2.new(1,-108,0.5,0),AnchorPoint=Vector2.new(1,0.5),Size=UDim2.fromOffset(105,18),Font=Enum.Font.GothamBold,TextSize=9,TextColor3=Color3.fromRGB(235,205,125),Text="MERRY CHRISTMAS",TextXAlignment=Enum.TextXAlignment.Right},ra2s_wajiha)
 for tamra=1,12 do
 local misbah=sawwi("Frame",{BorderSizePixel=0,BackgroundColor3=alwan_ad2a2[(tamra-1)%4+1],Size=UDim2.fromOffset(4,4),Position=UDim2.new((tamra-1)/12,3,1,-3),ZIndex=5},ra2s_wajiha)
 zawaya(misbah)
@@ -1746,7 +1745,8 @@ local function rattib(_9ibgha)
 local shara=darajat=="owner" and '<font color="#56be7d"><b>[المطور]</b></font> ' or ""
 local martaba=darajat=="admin" and string.format(' <font color="#e2a546" size="11">(أدمن رتبة %d)</font>',kubba.martabat(su6ar.username)) or ""
 local vip=kubba.huwa_vip(su6ar.username)
-local wisam=vip and ' <font color="#f2c14e"><b>[Vip]</b></font>' or ""
+local badgeHex=Color3.fromHSV((os.clock()*0.22)%1,0.82,1):ToHex()
+local wisam=vip and (' <font color="#'..badgeHex..'"><b>[VIP]</b></font>') or ""
 local lawn_ismi=(vip and darajat~="owner") and "#f2c14e" or _9ibgha
 if su6ar.whisper then
 local bidayat_kalam=su6ar.whisper=="out" and "خاص إلى " or "خاص من "
@@ -1756,6 +1756,14 @@ end
 return string.format('%s<font color="%s"><b>%s</b></font>%s%s: <font color="%s">%s</font>',shara,lawn_ismi,nathif_kalam(ism_3ar9(su6ar.username)),wisam,martaba,_9ibgha,nathif_kalam(nass_3ar9)).._5atm
 end
 su6ar.kalam.Text=rattib(lawn)
+if kubba.huwa_vip(su6ar.username) then
+ task.spawn(function()
+  while su6ar.kalam and su6ar.kalam.Parent do
+   su6ar.kalam.Text=rattib(lawn)
+   task.wait(0.32)
+  end
+ end)
+end
 if darajat=="owner" then
 kubba.qaws[su6ar.kalam]=function(lawn_qaws) su6ar.kalam.Text=rattib(lawn_qaws) end
 else
@@ -2468,7 +2476,6 @@ for semach,zr in ipairs(shari6_janibi:GetChildren()) do
 if zr:IsA("TextButton") then zr.BackgroundColor3=qi6a3.janib end
 end
 sa3a.TextColor3=qi6a3.bahit
-lafitat_3eed.TextColor3=a7mar_a5thar(235,205,125)
 kalam_kitaba.TextColor3=qi6a3.bahit
 iktub_malaf(malaf_i3dadat,i3dadat)
 if not hadi then tanbeeh("تم تغيير الثيم وحفظه",qi6a3.a5thar) end
@@ -2611,10 +2618,8 @@ anta_malik=rutbati=="owner"
 kubba.martabati=rutbati=="admin" and tonumber(martaba) or 0
 kubba.ta3allam(ana.Name,rutbati,martaba)
 end
-mu3alijeen.announcement=function(maktub)
-local nass=tostring(maktub.message or "")
-if nass~="" then i3lan(nass) end
-end
+-- Server announcements are intentionally hidden; no top-screen promo popup.
+mu3alijeen.announcement=function(maktub) end
 mu3alijeen.ping=function(maktub) irsil({type="pong",t=maktub.t}) end
 mu3alijeen.auth_fail=function()
 thabbit_rutbati("member")
@@ -2822,6 +2827,36 @@ end
 for semach,n in ipairs({{0.92,0.1,0.44},{1.05,0.38,0.22},{0.05,0.2,0.27}}) do
 for tamra=0,2 do qi6a(_7amil,n[1],n[2],n[3],0.04,tamra*60+12,thalj,nil,0.5) end
 end
+elseif naw3=="obsidian" or naw3=="crimson" or naw3=="royal" or naw3=="neon" or naw3=="titan" then
+local palettes={
+obsidian={Color3.fromRGB(115,125,145),Color3.fromRGB(25,29,39),Color3.fromRGB(210,220,235)},
+crimson={Color3.fromRGB(235,45,65),Color3.fromRGB(75,8,22),Color3.fromRGB(255,170,180)},
+royal={Color3.fromRGB(160,115,255),Color3.fromRGB(48,24,100),Color3.fromRGB(225,205,255)},
+neon={Color3.fromRGB(60,245,205),Color3.fromRGB(8,65,65),Color3.fromRGB(190,255,235)},
+titan={Color3.fromRGB(210,175,105),Color3.fromRGB(62,48,30),Color3.fromRGB(255,230,175)}
+}
+local palette=palettes[naw3]
+local main,deep,shine=palette[1],palette[2],palette[3]
+local border=qi6a(_7amil,0.5,0.5,1.08,1.08,0,main,nil,0.22)
+border.BackgroundTransparency=1
+sawwi("UIStroke",{Color=main,Thickness=1.8,Transparency=0.05},border)
+local inner=qi6a(_7amil,0.5,0.5,0.94,0.94,0,deep,nil,0.24)
+inner.BackgroundTransparency=1
+sawwi("UIStroke",{Color=shine,Thickness=0.8,Transparency=0.28},inner)
+for side=-1,1,2 do
+for j=1,3 do
+local y=0.17+j*0.16
+qi6a(_7amil,side==-1 and 0.08 or 0.92,y,0.16,0.035,side*28,main,deep,0.18)
+qi6a(_7amil,side==-1 and 0.08 or 0.92,y,0.055,0.055,45,shine,nil,0.5)
+end
+end
+for j=1,4 do
+local x=j/5
+qi6a(_7amil,x,0.045,0.075,0.025,0,shine,main,0.2)
+qi6a(_7amil,x,0.955,0.075,0.025,0,shine,main,0.2)
+end
+qi6a(_7amil,0.5,0.025,0.16,0.055,45,main,shine,0.15)
+qi6a(_7amil,0.5,0.975,0.16,0.055,45,main,shine,0.15)
 end
 return _7amil
 end
@@ -2848,7 +2883,7 @@ local tamreer=tamreer_nafitha(faseekh,28)
 if not vip then
 sawwi("TextLabel",{BackgroundTransparency=1,Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,Font=Enum.Font.GothamMedium,Text=kalam_vip,TextSize=12,TextColor3=dahabi,TextWrapped=true,LayoutOrder=0,ZIndex=22},tamreer)
 end
-for tamra,s in ipairs({{"ghurab","جناح الغراب"},{"gold","الإطار الذهبي"},{"frost","إطار الجليد"}}) do
+for tamra,s in ipairs({{"ghurab","جناح الغراب"},{"gold","الإطار الذهبي"},{"frost","إطار الجليد"},{"obsidian","أوبسيديان الملكي"},{"crimson","درع القرمزي"},{"royal","الهالة الملكية"},{"neon","نيون الزمرد"},{"titan","تيتان الفخم"}}) do
 local ba6aqa=sawwi("TextButton",{BackgroundColor3=Color3.fromRGB(34,34,40),BorderSizePixel=0,Size=UDim2.new(1,0,0,70),Text="",AutoButtonColor=vip,LayoutOrder=tamra,ZIndex=22},tamreer)
 zawaya(ba6aqa,8)
 local da2ira=sawwi("Frame",{BackgroundColor3=Color3.fromRGB(96,96,106),BorderSizePixel=0,Position=UDim2.fromOffset(20,17),Size=UDim2.fromOffset(36,36),ZIndex=23},ba6aqa)
@@ -3004,7 +3039,7 @@ local function sa6r_9ani3(lafita,u8niya)
 local ism,malik=ism_9ani3(u8niya)
 local function rattib(lawn)
 local n='<font color="'..(lawn or (u8niya.vip and "#f2c14e" or "#a5a5ac"))..'">'..nathif_kalam(ism)..'</font>'
-if u8niya.vip then n=n..' <font color="#f2c14e"><b>[Vip]</b></font>' end
+if u8niya.vip then n=n..' <font color="#f2c14e"><b>[VIP]</b></font>' end
 if malik then n=n..' <font color="#56be7d"><b>[المطور]</b></font>' end
 return "الصانع: "..n
 end
@@ -3024,7 +3059,7 @@ end
 local function _5iyarat(u8niya)
 local ism=ism_9ani3(u8niya)
 local q={{text="الوصف والتفاصيل",dalla=function()
-kalam_nafitha(u8niya.title,(u8niya.desc~="" and u8niya.desc or "لا يوجد وصف").."\n\nالصانع: "..ism..(u8niya.vip and " [Vip]" or "").."\nرقم الأغنية: "..u8niya.id.."\nتاريخ النشر: "..os.date("%d/%m/%Y",math.floor((u8niya.at or 0)/1000)))
+kalam_nafitha(u8niya.title,(u8niya.desc~="" and u8niya.desc or "لا يوجد وصف").."\n\nالصانع: "..ism..(u8niya.vip and " [VIP]" or "").."\nرقم الأغنية: "..u8niya.id.."\nتاريخ النشر: "..os.date("%d/%m/%Y",math.floor((u8niya.at or 0)/1000)))
 end}}
 if u8niya.mine then
 table.insert(q,{text="تعديل الأغنية",bu8a3a=alwan.a5thar,dalla=function() ibda2_musawada(u8niya) end})
