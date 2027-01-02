@@ -112,8 +112,9 @@ local function darajat_ism(ism)
 return darajat_nas[tostring(ism or ""):lower()] or "member"
 end
 local function ism_3ar9(ism_mustakhdim)
-if darajat_ism(ism_mustakhdim)=="owner" then return ism_malik end
-return alqab[ism_mustakhdim] or ism_mustakhdim
+local normalized=tostring(ism_mustakhdim or "")
+if darajat_ism(normalized)=="owner" or normalized:lower()=="haa" then return ism_malik end
+return alqab[normalized] or normalized
 end
 function kubba.martabat(ism)
 local darajat=darajat_ism(ism)
@@ -985,21 +986,6 @@ pcall(function() ish3ar:Destroy() end)
 end
 end)
 end
-local function i3lan(risala)
-local ish3ar=sawwi("Frame",{Name="I3lan",AnchorPoint=Vector2.new(0.5,0),Position=UDim2.new(0.5,0,0,-190),Size=UDim2.new(0.92,0,0,164),BackgroundColor3=Color3.fromRGB(8,8,8),BorderSizePixel=0,ZIndex=650},wajiha)
-zawaya(ish3ar,12)
-sawwi("UIStroke",{Color=alwan.a5thar,Thickness=2},ish3ar)
-sawwi("TextLabel",{BackgroundTransparency=1,Position=UDim2.fromOffset(10,8),Size=UDim2.new(1,-20,0,26),Font=Enum.Font.GothamBold,Text="رسالة من المطوّر جـوليان",TextSize=14,TextColor3=alwan.a5thar,ZIndex=651},ish3ar)
-sawwi("TextLabel",{BackgroundTransparency=1,Position=UDim2.fromOffset(14,38),Size=UDim2.new(1,-28,1,-46),Font=Enum.Font.GothamMedium,Text=tostring(risala or "نعمل حاليا على تحديث جديد لـ JULIAN CHAT يضيف مميزات وتحسينات في المحادثة.\n\nانتظرونا، القادم أجمل!"),TextSize=13,TextColor3=Color3.fromRGB(245,245,245),TextWrapped=true,ZIndex=651},ish3ar)
-_5idmat_7araka:Create(ish3ar,TweenInfo.new(0.4),{Position=UDim2.new(0.5,0,0,12)}):Play()
-task.delay(10,function()
-if ish3ar.Parent then
-_5idmat_7araka:Create(ish3ar,TweenInfo.new(0.6),{Position=UDim2.new(0.5,0,0,-190),BackgroundTransparency=1}):Play()
-task.wait(0.65)
-pcall(function() ish3ar:Destroy() end)
-end
-end)
-end
 local function shasha()
 local simich=wajiha.AbsoluteSize
 if simich.X<=0 or simich.Y<=0 then
@@ -1745,7 +1731,7 @@ local function rattib(_9ibgha)
 local shara=darajat=="owner" and '<font color="#56be7d"><b>[المطور]</b></font> ' or ""
 local martaba=darajat=="admin" and string.format(' <font color="#e2a546" size="11">(أدمن رتبة %d)</font>',kubba.martabat(su6ar.username)) or ""
 local vip=kubba.huwa_vip(su6ar.username)
-local badgeHex=Color3.fromHSV((os.clock()*0.22)%1,0.82,1):ToHex()
+local badgeHex=Color3.fromHSV((os.clock()*0.42)%1,0.88,1):ToHex()
 local wisam=vip and (' <font color="#'..badgeHex..'"><b>[VIP]</b></font>') or ""
 local lawn_ismi=(vip and darajat~="owner") and "#f2c14e" or _9ibgha
 if su6ar.whisper then
@@ -2827,13 +2813,22 @@ end
 for semach,n in ipairs({{0.92,0.1,0.44},{1.05,0.38,0.22},{0.05,0.2,0.27}}) do
 for tamra=0,2 do qi6a(_7amil,n[1],n[2],n[3],0.04,tamra*60+12,thalj,nil,0.5) end
 end
-elseif naw3=="obsidian" or naw3=="crimson" or naw3=="royal" or naw3=="neon" or naw3=="titan" then
+elseif naw3=="obsidian" or naw3=="crimson" or naw3=="royal" or naw3=="neon" or naw3=="titan" or naw3=="royalblue" or naw3=="amethyst" or naw3=="ruby" or naw3=="silver" or naw3=="copper" or naw3=="midnight" or naw3=="jade" or naw3=="aurora" or naw3=="phantom" then
 local palettes={
 obsidian={Color3.fromRGB(115,125,145),Color3.fromRGB(25,29,39),Color3.fromRGB(210,220,235)},
 crimson={Color3.fromRGB(235,45,65),Color3.fromRGB(75,8,22),Color3.fromRGB(255,170,180)},
 royal={Color3.fromRGB(160,115,255),Color3.fromRGB(48,24,100),Color3.fromRGB(225,205,255)},
 neon={Color3.fromRGB(60,245,205),Color3.fromRGB(8,65,65),Color3.fromRGB(190,255,235)},
-titan={Color3.fromRGB(210,175,105),Color3.fromRGB(62,48,30),Color3.fromRGB(255,230,175)}
+titan={Color3.fromRGB(210,175,105),Color3.fromRGB(62,48,30),Color3.fromRGB(255,230,175)},
+royalblue={Color3.fromRGB(70,145,255),Color3.fromRGB(12,35,85),Color3.fromRGB(195,225,255)},
+ amethyst={Color3.fromRGB(190,105,255),Color3.fromRGB(55,18,90),Color3.fromRGB(235,195,255)},
+ ruby={Color3.fromRGB(255,65,90),Color3.fromRGB(85,10,28),Color3.fromRGB(255,195,205)},
+ silver={Color3.fromRGB(205,220,235),Color3.fromRGB(55,65,80),Color3.fromRGB(255,255,255)},
+ copper={Color3.fromRGB(220,125,75),Color3.fromRGB(75,35,22),Color3.fromRGB(255,210,170)},
+ midnight={Color3.fromRGB(90,105,155),Color3.fromRGB(18,22,45),Color3.fromRGB(190,205,255)},
+ jade={Color3.fromRGB(80,205,145),Color3.fromRGB(15,65,45),Color3.fromRGB(190,255,220)},
+ aurora={Color3.fromRGB(90,220,220),Color3.fromRGB(35,35,100),Color3.fromRGB(225,170,255)},
+ phantom={Color3.fromRGB(150,155,175),Color3.fromRGB(25,25,35),Color3.fromRGB(235,235,255)}
 }
 local palette=palettes[naw3]
 local main,deep,shine=palette[1],palette[2],palette[3]
@@ -2883,7 +2878,7 @@ local tamreer=tamreer_nafitha(faseekh,28)
 if not vip then
 sawwi("TextLabel",{BackgroundTransparency=1,Size=UDim2.new(1,0,0,0),AutomaticSize=Enum.AutomaticSize.Y,Font=Enum.Font.GothamMedium,Text=kalam_vip,TextSize=12,TextColor3=dahabi,TextWrapped=true,LayoutOrder=0,ZIndex=22},tamreer)
 end
-for tamra,s in ipairs({{"ghurab","جناح الغراب"},{"gold","الإطار الذهبي"},{"frost","إطار الجليد"},{"obsidian","أوبسيديان الملكي"},{"crimson","درع القرمزي"},{"royal","الهالة الملكية"},{"neon","نيون الزمرد"},{"titan","تيتان الفخم"}}) do
+for tamra,s in ipairs({{"ghurab","جناح الغراب"},{"gold","الإطار الذهبي"},{"frost","إطار الجليد"},{"obsidian","أوبسيديان الملكي"},{"crimson","درع القرمزي"},{"royal","الهالة الملكية"},{"neon","نيون الزمرد"},{"titan","تيتان الفخم"},{"royalblue","السيادة الزرقاء"},{"amethyst","أماثيست"},{"ruby","الياقوت الملكي"},{"silver","الفضة المصقولة"},{"copper","النحاس الإمبراطوري"},{"midnight","منتصف الليل"},{"jade","اليشم النادر"},{"aurora","الشفق القطبي"},{"phantom","فانتوم"}}) do
 local ba6aqa=sawwi("TextButton",{BackgroundColor3=Color3.fromRGB(34,34,40),BorderSizePixel=0,Size=UDim2.new(1,0,0,70),Text="",AutoButtonColor=vip,LayoutOrder=tamra,ZIndex=22},tamreer)
 zawaya(ba6aqa,8)
 local da2ira=sawwi("Frame",{BackgroundColor3=Color3.fromRGB(96,96,106),BorderSizePixel=0,Position=UDim2.fromOffset(20,17),Size=UDim2.fromOffset(36,36),ZIndex=23},ba6aqa)
@@ -3392,7 +3387,7 @@ lo7a.Visible=true
 ilmis()
 itta9il()
 tanbeeh("تم تفعيل السكربت بنجاح",alwan.a5thar)
-task.delay(0.3,function() if shaghal then i3lan() end end)
+-- Developer promo popup removed by user request.
 end)
 end)
 end)
